@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Proceso de Diseño de Proyectos Digitales — Sitio Educativo</title>
+
+  <!-- Estilos principales -->
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --accent:#224abe;
+      --accent-2:#4e73df;
+      --muted:#6b7280;
+      --radius:12px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #eef2ff 1200px);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.55;
+      scroll-behavior:smooth;
+    }
+
+    /* Header */
+    header{
+      background:linear-gradient(135deg,var(--accent-2),var(--accent));
+      color:#fff;
+      padding:44px 20px;
+      text-align:center;
+      border-bottom-left-radius:20px;
+      border-bottom-right-radius:20px;
+      box-shadow: 0 6px 30px rgba(34,74,190,0.14);
+    }
+    header h1{margin:0 0 6px;font-size:28px;letter-spacing:0.2px}
+    header p{margin:0;opacity:0.95;font-size:15px}
+
+    /* Sticky nav */
+    nav{
+      position:sticky;
+      top:0;
+      z-index:1100;
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      padding:10px 12px;
+      background:rgba(255,255,255,0.9);
+      border-bottom:1px solid rgba(15,23,42,0.04);
+      backdrop-filter: blur(6px);
+    }
+    .nav-link{
+      color:var(--accent);
+      text-decoration:none;
+      font-weight:600;
+      padding:8px 12px;
+      border-radius:8px;
+      transition:all .18s ease;
+      font-size:14px;
+    }
+    .nav-link:hover{background:rgba(34,74,190,0.06); transform:translateY(-2px)}
+    .nav-link.active{background:linear-gradient(90deg,var(--accent-2),var(--accent)); color:#fff}
+
+    /* Layout */
+    .container{max-width:var(--maxw);margin:28px auto;padding:0 20px}
+    section.card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.06);
+      margin-bottom:22px;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    section.card:hover{transform:translateY(-4px); box-shadow: 0 18px 40px rgba(2,6,23,0.08)}
+
+    h2{color:var(--accent); margin-top:0}
+    p.lead{color:var(--muted); margin:8px 0 18px}
+
+    /* Grid for subsections */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap:16px;
+      margin-top:14px;
+    }
+    .box{
+      background: linear-gradient(180deg,#fff,#fbfdff);
+      padding:14px;
+      border-radius:10px;
+      border:1px solid rgba(34,74,190,0.04);
+    }
+    .box h4{margin:0 0 8px;font-size:16px;color:#0f172a}
+    .box p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Plugin cards */
+    .plugin{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      background:linear-gradient(180deg,#f7fbff,#eef5ff);
+      padding:12px;
+      border-radius:10px;
+      border-left:6px solid var(--accent-2);
+    }
+    .plugin h3{margin:0;font-size:16px}
+    .plugin p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+    /* Buttons */
+    .btn{
+      display:inline-block;
+      background:linear-gradient(90deg,var(--accent-2),var(--accent));
+      color:#fff;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      font-size:14px;
+      box-shadow: 0 8px 18px rgba(34,74,190,0.12);
+    }
+
+    /* Footer */
+    footer{
+      text-align:center;
+      padding:20px;
+      color:#fff;
+      background:linear-gradient(90deg,var(--accent),#1b3a8a);
+      border-top-left-radius:18px;
+      border-top-right-radius:18px;
+      margin-top:24px;
+    }
+    footer p{margin:0;font-size:14px;opacity:0.95}
+
+    /* Responsive tweaks */
+    @media (max-width:720px){
+      header{padding:28px 14px}
+      .container{padding:0 14px}
+      .nav-link{font-size:13px;padding:8px 9px}
+    }
+
+    /* Small helper styles */
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+    .kbd{background:#111827;color:#fff;padding:3px 8px;border-radius:6px;font-weight:700;font-size:12px}
+    .divider{height:1px;background:linear-gradient(90deg,transparent,#e6e9f6,transparent);margin:18px 0;border-radius:6px}
+    code{background:#f3f4f6;padding:4px 6px;border-radius:6px;font-family:monospace;font-size:13px}
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Proceso de Diseño de Proyectos Digitales</h1>
+    <p>Guía práctica y sitio demostrativo — entrega de actividad académica</p>
+  </header>
+
+  <!-- Nav -->
+  <nav id="mainNav" aria-label="Menú principal">
+    <a class="nav-link" href="#inicio">Inicio</a>
+    <a class="nav-link" href="#proceso">Proceso</a>
+    <a class="nav-link" href="#wordpress">WordPress</a>
+    <a class="nav-link" href="#plugins">Plugins</a>
+    <a class="nav-link" href="#referencias">Referencias</a>
+    <a class="nav-link" href="#contacto">Contacto</a>
+  </nav>
+
+  <main class="container" id="main">
+
+    <!-- Inicio -->
+    <section id="inicio" class="card" aria-labelledby="h-inicio">
+      <h2 id="h-inicio">Inicio</h2>
+      <p class="lead">Este sitio sirve como demostración y entrega de la actividad: <strong>“Proceso de diseño de proyectos digitales para una página web”</strong>. Aquí encontrarás la estructura, los pasos aplicados, los plugins recomendados y las referencias en formato APA.</p>
+
+      <div class="grid">
+        <div class="box">
+          <h4>Objetivo del sitio</h4>
+          <p>Interpretar y aplicar el proceso de diseño digital para crear y publicar un sitio web informativo usando WordPress.</p>
+        </div>
+        <div class="box">
+          <h4>Público objetivo</h4>
+          <p>Estudiantes y docentes interesados en diseño web y gestión de contenidos.</p>
+        </div>
+        <div class="box">
+          <h4>Tipo de sitio</h4>
+          <p>Sitio <strong>informativo-educativo</strong>. Ideal para exponer procesos, guías y recursos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso -->
+    <section id="proceso" class="card" aria-labelledby="h-proceso">
+      <h2 id="h-proceso">Proceso de Diseño de Proyectos Digitales</h2>
+      <p class="lead">A continuación se presenta el desglose jerárquico del proceso, útil como mapa de red para organizar las páginas y bloques del sitio.</p>
+
+      <div class="grid">
+        <div class="box">
+          <h4>Análisis y planificación</h4>
+          <p>Definir objetivos, público, alcance y requisitos funcionales.</p>
+        </div>
+        <div class="box">
+          <h4>Arquitectura de la información</h4>
+          <p>Crear el mapa del sitio, categorías y jerarquías (páginas y subpáginas).</p>
+        </div>
+        <div class="box">
+          <h4>Diseño</h4>
+          <p>Wireframes, paleta de colores, tipografías, diseño UI/UX y bloques principales.</p>
+        </div>
+        <div class="box">
+          <h4>Desarrollo</h4>
+          <p>Elegir CMS (WordPress), tema, crear páginas y contenidos.</p>
+        </div>
+        <div class="box">
+          <h4>Pruebas y optimización</h4>
+          <p>Test de enlaces, usabilidad, rendimiento y accesibilidad.</p>
+        </div>
+        <div class="box">
+          <h4>Publicación</h4>
+          <p>Revisión final, enlace público y monitoreo periódico.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3>Mapa de red (ejemplo jerárquico)</h3>
+      <p class="small muted">Puedes usar esto como guía para crear tus páginas en WordPress:</p>
+      <pre style="background:#fff;padding:12px;border-radius:8px;border:1px solid #eef2ff;overflow:auto">Inicio
+├─ Proceso de Diseño
+│  ├─ Análisis y planificación
+│  ├─ Arquitectura de la información
+│  ├─ Diseño
+│  ├─ Desarrollo
+│  └─ Pruebas y publicación
+├─ WordPress
+│  ├─ Registro y pre-configuración
+│  └─ Crear páginas y menú
+├─ Plugins
+│  ├─ Yoast SEO
+│  ├─ Elementor
+│  └─ WPForms
+└─ Referencias</pre>
+    </section>
+
+    <!-- WordPress -->
+    <section id="wordpress" class="card" aria-labelledby="h-wp">
+      <h2 id="h-wp">WordPress — Pasos prácticos (qué hacer)</h2>
+      <p class="lead">Sigue estos pasos en <strong>https://wordpress.com/es/gratuito/</strong> para crear tu sitio y dejarlo listo para entregar.</p>
+
+      <div class="grid">
+        <div class="box">
+          <h4>1. Crear cuenta</h4>
+          <p>Regístrate con tu correo. Selecciona la opción gratuita. Guarda URL y credenciales.</p>
+        </div>
+        <div class="box">
+          <h4>2. Pre-configuración</h4>
+          <p>Tipo de sitio: "Educativo" o "Informativo". Tema recomendado: <strong>Astra</strong> o <strong>Neve</strong>.</p>
+        </div>
+        <div class="box">
+          <h4>3. Crear páginas</h4>
+          <p>Crear mínimo: Inicio, Proceso de Diseño, WordPress, Plugins, Referencias, Contacto.</p>
+        </div>
+        <div class="box">
+          <h4>4. Menú</h4>
+          <p>Apariencia → Menús: añade las páginas en el orden del mapa de red para que la navegación sea clara.</p>
+        </div>
+        <div class="box">
+          <h4>5. Contenido</h4>
+          <p>Pegar textos explicativos en cada página; usar encabezados (H2/H3) y listas para legibilidad.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <a class="btn" href="https://wordpress.com/es/gratuito/" target="_blank" rel="noopener">Ir a WordPress</a>
+        <span style="margin-left:12px;color:var(--muted);font-size:13px">Sugerencia: usa Elementor para diseñar las páginas visualmente.</span>
+      </div>
+    </section>
+
+    <!-- Plugins -->
+    <section id="plugins" class="card" aria-labelledby="h-plugins">
+      <h2 id="h-plugins">Plugins recomendados y uso dentro del sitio</h2>
+      <p class="lead">Instala y explica en tu entrega por qué los seleccionaste y en qué páginas los aplicaste.</p>
+
+      <div class="grid">
+        <div>
+          <div class="plugin" style="margin-bottom:10px">
+            <div style="flex:1">
+              <h3>Yoast SEO</h3>
+              <p class="small muted">¿Qué hace? Optimiza títulos, meta-descripciones y ofrece sugerencias SEO.</p>
+              <p class="small"><strong>Usarlo en:</strong> Todas las páginas (Inicio, Proceso, WordPress). Mejora la entrega y la nota técnica.</p>
+            </div>
+          </div>
+
+          <div class="plugin" style="margin-bottom:10px">
+            <div style="flex:1">
+              <h3>Elementor</h3>
+              <p class="small muted">¿Qué hace? Constructor visual que permite bloques, columnas, y diseño sin código.</p>
+              <p class="small"><strong>Usarlo en:</strong> Página Inicio y Proceso de Diseño para crear secciones atractivas y responsivas.</p>
+            </div>
+          </div>
+
+          <div class="plugin">
+            <div style="flex:1">
+              <h3>WPForms</h3>
+              <p class="small muted">¿Qué hace? Crear formularios de contacto o encuestas simples.</p>
+              <p class="small"><strong>Usarlo en:</strong> Página Contacto para recibir mensajes (o simulación de mensajes).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <h4>¿Dónde colocarlos en tu sitio?</h4>
+          <p>Instala desde Escritorio → Plugins → Añadir nuevo. Activa y configura:
+            <ul style="margin:8px 0 0 18px;color:var(--muted)">
+              <li><strong>Yoast:</strong> Completa meta título y descripción de cada página.</li>
+              <li><strong>Elementor:</strong> Edita la página Inicio y Proceso para maquetar sin código.</li>
+              <li><strong>WPForms:</strong> Crea un formulario básico y pega el shortcode en Contacto.</li>
+            </ul>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Referencias -->
+    <section id="referencias" class="card" aria-labelledby="h-ref">
+      <h2 id="h-ref">Referencias (formato APA — ejemplos)</h2>
+      <p class="lead">Incluye aquí las fuentes que consultaste. A continuación tienes ejemplos que puedes adaptar:</p>
+
+      <div class="box">
+        <h4>Ejemplo 1</h4>
+        <p class="small">Garcia, A. (2021). <em>Diseño de interfaces: teoría y práctica</em>. Editorial Diseño.</p>
+      </div>
+
+      <div class="box">
+        <h4>Ejemplo 2 (web)</h4>
+        <p class="small">WordPress.com. (2024). <em>Crear un sitio web gratuito</em>. Recuperado de https://wordpress.com/es/gratuito/</p>
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted)" class="small">
+        <p><strong>IMPORTANTE:</strong> Reemplaza los ejemplos por las fuentes reales que usaste y formatea según APA.</p>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="card" aria-labelledby="h-contacto">
+      <h2 id="h-contacto">Contacto</h2>
+      <p class="lead">Si quieres, deja el enlace a tu sitio o escribe tu correo. (En WordPress puedes usar WPForms para crear un formulario funcional).</p>
+
+      <!-- Formulario sencillo (funciona mediante mailto o puedes reemplazar por WPForms shortcode) -->
+      <div class="grid">
+        <div class="box">
+          <h4>Formulario (simulación)</h4>
+          <form id="contactForm" onsubmit="fakeSubmit(event)">
+            <label class="small" for="name">Nombre</label><br>
+            <input id="name" name="name" type="text" required style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6eefc;margin-top:6px"><br><br>
+
+            <label class="small" for="email">Correo</label><br>
+            <input id="email" name="email" type="email" required style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6eefc;margin-top:6px"><br><br>
+
+            <label class="small" for="msg">Mensaje</label><br>
+            <textarea id="msg" name="msg" rows="4" required style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6eefc;margin-top:6px"></textarea><br><br>
+
+            <button type="submit" class="btn">Enviar (simulado)</button>
+            <span class="small muted" style="margin-left:10px">En WordPress sustituir por el shortcode de WPForms</span>
+          </form>
+          <div id="msgOk" style="display:none;margin-top:12px;padding:10px;background:#e6fff2;border-radius:8px;border:1px solid #bdeccd;color:#064e3b">
+            ¡Mensaje simulado enviado! (En WordPress usar WPForms real)
+          </div>
+        </div>
+
+        <div class="box">
+          <h4>Link del sitio</h4>
+          <p class="small muted">Cuando publiques tu sitio en WordPress, pega aquí tu URL pública: <code id="siteUrl">https://tusitio.wordpress.com</code></p>
+          <p class="small">Para actualizarla en este archivo, reemplaza el texto dentro del <code>&lt;code id="siteUrl"&gt;</code> por tu URL real.</p>
+
+          <h4 style="margin-top:12px">Instrucciones rápidas</h4>
+          <ol class="small muted">
+            <li>Crear cuenta en WordPress y tema.</li>
+            <li>Crear páginas y menú según el mapa.</li>
+            <li>Instalar Yoast, Elementor y WPForms.</li>
+            <li>Pegar textos / imágenes y comprobar navegación.</li>
+            <li>Copiar URL pública y añadirla en el PDF final.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <p>Proyecto académico • Proceso de diseño digital — 2025</p>
+    <p style="font-size:12px;opacity:0.85;margin-top:6px">Hecho por: <strong>Tu nombre</strong> — Reemplaza con tu información antes de entregar.</p>
+  </footer>
+
+  <!-- Scripts: navegación activa y formulario simulado -->
+  <script>
+    // Resaltar enlace activo según el scroll
+    const links = document.querySelectorAll('.nav-link');
+    const sections = Array.from(document.querySelectorAll('main section'));
+    function setActive(){
+      const y = window.scrollY + 120; // offset
+      let current = sections[0].id;
+      for (const s of sections) {
+        if (s.offsetTop <= y) current = s.id;
+      }
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    }
+    window.addEventListener('scroll', setActive);
+    window.addEventListener('load', setActive);
+
+    // Prevent default form submission for demo (simulate success)
+    function fakeSubmit(e){
+      e.preventDefault();
+      document.getElementById('contactForm').reset();
+      const el = document.getElementById('msgOk');
+      el.style.display = 'block';
+      setTimeout(()=> el.style.display='none', 4500);
+    }
+
+    // Smooth scroll when clicking nav links (browser already smooth but ensure offset)
+    document.querySelectorAll('.nav-link').forEach(a=>{
+      a.addEventListener('click', function(evt){
+        evt.preventDefault();
+        const id = this.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if(!target) return;
+        const top = target.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({top, behavior:'smooth'});
+      });
+    });
+  </script>
+</body>
+</html>
